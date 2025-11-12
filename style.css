@@ -1,0 +1,271 @@
+@import url('https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap');
+
+:root {
+    /* Colors */
+
+    /* Primary Colors */
+    --green-200: hsl(148, 38%, 91%);
+    --green-600: hsl(169, 82%, 27%);
+    --red: hsl(0, 66%, 54%);
+
+    /* Neutral Colors */
+    --white: hsl(0, 0%, 100%);
+    --grey-500: hsl(186, 15%, 59%);
+    --grey-900: hsl(187, 24%, 22%);
+
+    /* Weights */
+    --font-w-400: 400;
+    --font-w-700: 700;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Karla', sans-serif;
+}
+
+/* Flex */
+
+.d-flex {
+    display: flex;
+}
+.flex-column {
+    flex-direction: column;
+}
+.align-i-center {
+    align-items: center;
+}
+.just-c-center {
+    justify-content: center;
+}
+
+/* Gaps */
+
+.gap-05r {
+    gap: 0.5rem;
+}
+.gap-1r {
+    gap: 1rem;
+}
+.gap-1-5r {
+    gap: 2rem;
+}
+
+/* Colors */
+
+.color-green600 {
+    color: var(--green-600);
+}
+.color-w {
+    color: var(--white);
+}
+.color-red {
+    color: var(--red);
+}
+.color-grey500 {
+    color: var(--grey-500);
+}
+
+/* Paddings */
+
+.pad-05-1r {
+    padding: 0.5rem 1rem;
+}
+.pad-1r {
+    padding: 1rem;
+}
+
+/* Typography */
+
+.font-w-700 {
+    font-weight: var(--font-w-700);
+}
+
+/* Other */
+
+.bor-1-grey500 {
+    border: 1px solid var(--grey-500);
+}
+
+.bor-rad-5 {
+    border-radius: 5px;
+}
+.bor-rad-10 {
+    border-radius: 10px;
+}
+
+.tr-a-03-ea {
+    transition: all 0.3s ease;
+}
+
+.d-none {
+    display: none;
+}
+
+.cursor-p {
+    cursor: pointer;
+}
+
+.width-100-p {
+    width: 100%;
+}
+.pos-r {
+    position: relative;
+}
+.pos-a {
+    position: absolute;
+}
+
+/* -------- -------- */
+
+body {
+    background-color: var(--green-200);
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+main {
+    background-color: var(--white);
+    padding: 2rem;
+    border-radius: 10px;
+}
+
+input, textarea {
+    outline: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+input[type="text"], input[type="email"], textarea {
+    border: 1px solid var(--grey-900);
+    border-radius: 5px;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+    font-size: 18px;
+    position: relative;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    border: 1px solid var(--green-600);
+}
+
+.special-checkbox {
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 1px solid var(--grey-500);
+    border-radius: 2px;
+}
+.special-radios {
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 1px solid var(--grey-500);
+    border-radius: 50%;
+}
+.radio-box.selected {
+    background-color: var(--green-200);
+}
+
+.error-message-empty,
+.error-message-wrong {
+    bottom: -1.2rem;
+    left: 0;
+    font-size: 14px;
+    transform: translateY(-20px);
+    opacity: 0;
+    pointer-events: none;
+}
+.error-message-empty.active,
+.error-message-wrong.active {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+.error-input {
+    border: 1px solid var(--red) !important;
+}
+
+input[type="radio"]:checked + .special-radios {
+    background-image: url('assets/images/icon-radio-selected.svg');
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    border: none;
+}
+
+
+input[type="checkbox"]:checked + .special-checkbox {
+    background-image: url('assets/images/icon-checkbox-check.svg');
+    border: 1px solid var(--green-600);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+input[type="text"]:hover,
+input[type="email"]:hover,
+textarea:hover {
+    border: 1px solid var(--green-600);
+}
+
+.sub-btn {
+    background-color: var(--green-600);
+    border: none;
+}
+
+.sub-btn:hover {
+    background-color: var(--grey-900);
+}
+
+.success-message {
+    position: fixed;
+    background-color: var(--grey-900);
+    top: -100%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+}
+.success-message.active {
+    animation: showTemporary 3s ease-in-out forwards; 
+}
+
+@keyframes showTemporary {
+    35% {
+        top: 1rem;
+        opacity: 1;
+    }
+    75% {
+        top: 1rem;
+        opacity: 1;
+    }
+    100% {
+        top: -100%;
+        opacity: 0;     
+    }
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: 1.5rem 0.5rem;
+    }
+    .flex-column-mob {
+        flex-direction: column;
+    }
+    main {
+        padding: 1rem;
+        width: 90%;
+    }
+    .gap-1r {
+        gap: 1.3rem;
+    }
+    .error-message-empty,
+    .error-message-wrong {
+        font-size: 11px;
+    }
+    .success-message {
+        width: 90%;
+    }
+}
