@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+
+  <title>Frontend Mentor | Contact form</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body class="d-flex">
+
+  <main class="d-flex flex-column gap-1r">
+    <h1>Contact Us</h1>
+    <form class="d-flex flex-column gap-1-5r">
+      <div class="d-flex gap-1r flex-column-mob">
+        <div class="d-flex flex-column gap-05r pos-r">
+          <label for="first-name">First Name <span class="color-green600">*</span></label>
+          <input type="text" id="first-name">
+          <p class="color-red pos-a error-message-empty tr-a-03-ea">This field is required</p>
+          <p class="color-red pos-a error-message-wrong tr-a-03-ea">Please enter a valid name</p>
+        </div>
+
+        <div class="d-flex flex-column gap-05r pos-r">
+          <label for="last-name">Last Name <span class="color-green600">*</span></label>
+          <input type="text" id="last-name">
+          <p class="color-red pos-a error-message-empty tr-a-03-ea">This field is required</p>
+          <p class="color-red pos-a error-message-wrong tr-a-03-ea">Please enter a valid name</p>
+        </div>
+      </div>
+
+      <div class="d-flex flex-column gap-05r pos-r">
+        <label for="email">Email Address <span class="color-green600">*</span></label>
+        <input type="email" id="email" class="required">
+        <p class="color-red pos-a error-message-empty tr-a-03-ea">This field is required</p>
+        <p class="color-red pos-a error-message-wrong tr-a-03-ea">Please enter a valid email address</p>
+      </div>
+
+      <div class="d-flex flex-column gap-05r pos-r radio-container">
+        <p>Query Type <span class="color-green600">*</span></p>
+        <div class="d-flex gap-1r flex-column-mob">
+          <div
+            class="d-flex align-i-center gap-05r pad-05-1r bor-1-grey500 bor-rad-5 width-100-p cursor-p radio-box tr-a-03-ea">
+            <input type="radio" id="op-1" name="query" class="d-none">
+            <label for="op-1" class="special-radios d-flex align-i-center just-c-center cursor-p"></label>
+            <label for="op-1">General Enquiry</label>
+          </div>
+
+          <div
+            class="d-flex align-i-center gap-05r pad-05-1r bor-1-grey500 bor-rad-5 width-100-p cursor-p radio-box tr-a-03-ea">
+            <input type="radio" id="op-2" name="query" class="d-none">
+            <label for="op-2" class="special-radios d-flex align-i-center just-c-center cursor-p"></label>
+            <label for="op-2">Support Request</label>
+          </div>
+        </div>
+        <p class="color-red pos-a error-message-empty tr-a-03-ea">Please select a query type</p>
+      </div>
+
+      <div class="d-flex flex-column gap-05r pos-r">
+        <label for="message">Message <span class="color-green600">*</span></label>
+        <textarea name="message" id="message" rows="5" class="required"></textarea>
+        <p class="color-red pos-a error-message-empty tr-a-03-ea">This field is required</p>
+      </div>
+
+      <div class="d-flex align-i-center gap-05r pos-r">
+        <input type="checkbox" id="terms" class="d-none">
+        <label for="terms" class="special-checkbox d-flex align-i-center just-c-center cursor-p"></label>
+        <label for="terms">I consent to being contacted by the team <span class="color-green600">*</span></label>
+        <p class="color-red pos-a error-message-empty tr-a-03-ea">To submit this form, please consent to being contacted
+        </p>
+      </div>
+
+      <button type="submit" class="sub-btn color-w pad-1r bor-rad-5 tr-a-03-ea font-w-700 cursor-p">Submit</button>
+    </form>
+
+    <div class="success-message pad-1r bor-rad-10 tr-a-03-ea d-flex flex-column gap-05r">
+      <div class="d-flex gap-05r align-i-center">
+        <img src="assets/images/icon-success-check.svg" alt="">
+        <h4 class="color-w font-w-700">Message Sent!</h4>
+      </div>
+      <p class="color-grey500">Thanks for completing the form. We'll be in touch soon!</p>
+    </div>
+  </main>
+
+</body>
+
+</html>
